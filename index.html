@@ -35,7 +35,6 @@ main{max-width:740px;margin:auto;padding:14px}
   <div id="lista"></div>
 </main>
 <script>
-var KEY = "011f89237237541dee6b1c419c908e1b";
 var st = document.getElementById("st");
 var l = document.getElementById("lista");
 
@@ -54,9 +53,10 @@ async function run() {
   var hoje = new Date().toISOString().split("T")[0];
   st.innerHTML = "A consultar API (" + hoje + ")...";
   try {
-    var r = await fetch("https://api-sports.io" + hoje, {
-      headers: { "x-apisports-key": KEY }
-    });
+    var r = await fetch("/api/jogos?date=" + hoje);
+    if (!r.ok) {
+      throw new Error("Erro do servidor (" + r.status + ")");
+    }
     var d = await r.json();
     if (d.errors && Object.keys(d.errors).length > 0) {
       throw new Error(JSON.stringify(d.errors));
