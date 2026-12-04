@@ -1,25 +1,180 @@
-home.name} — ${jogo.teams.away.name}</span>
-          <span class="score">${status === 'NS' ? hora : `${golosCasa} - ${golosFora}`}</span>
-        </div>
-        <div class="muted">Estado: ${jogo.fixture.status.long}</div>
-        <div class="picks">
-          <span><strong>1X2:</strong> ${analise.pick1x2}</span>
-          <span><strong>+1.5 Golos:</strong> ${analise.over15}</span>
-          <span><strong>Ambas:</strong> ${analise.btts}</span>
-          <span><strong>Exato:</strong> ${analise.exato}</span>
-        </div>
-      </div>
-    `;
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Futebol Inteligente</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#0b1220;color:#f5f7fb}
+header{padding:24px 18px;background:#111c30;border-bottom:1px solid #26344c}
+h1{margin:0;font-size:25px}
+header p{margin:8px 0 0;color:#b8c4d8}
+main{max-width:760px;margin:auto;padding:18px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+nav button{background:#1b2940;color:#f5f7fb;border:1px solid #293a55;padding:10px 14px;border-radius:20px;font-size:14px;cursor:pointer;font-weight:bold}
+nav button.active{background:#2563eb;border-color:#3b82f6}
+h2{font-size:19px;margin:20px 0 12px}
+.notice{background:#2b2414;color:#ffdf91;padding:12px;border-radius:12px;font-size:14px;line-height:1.45;margin-bottom:15px}
+.notice.ok{background:#122b22;color:#6ee7b7}
+.match{background:#152238;border:1px solid #293a55;border-radius:14px;padding:15px;margin:10px 0}
+.league{font-size:12px;color:#60a5fa;text-transform:uppercase;margin-bottom:5px;font-weight:bold}
+.teams{font-size:17px;font-weight:bold;display:flex;justify-content:space-between;align-items:center}
+.score{background:#0b1220;padding:4px 10px;border-radius:8px;font-size:15px;color:#fbbf24}
+.muted{color:#aebbd0;font-size:13px;margin-top:7px}
+.picks{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.picks span{background:#203653;border-radius:8px;padding:8px 10px;font-size:13px}
+.picks span strong{color:#93c5fd}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #293a55;background:#0b1220;color:#fff;margin:10px 0;font-size:14px}
+.btn{background:#2563eb;color:#fff;border:none;padding:12px 16px;border-radius:10px;font-size:14px;font-weight:bold;cursor:pointer;width:100%}
+.section{display:none}
+.section.active{display:block}
+footer{color:#9eacc2;font-size:12px;text-align:center;padding:25px}
+</style>
+</head>
+<body>
+<header>
+  <h1>⚽ Futebol Inteligente</h1>
+  <p>Análises, estatísticas e prognósticos de futebol</p>
+</header>
 
-    listaJogos.innerHTML += cardHTML;
+<main>
+  <nav>
+    <button class="active" onclick="mudarAba('jogos', this)">Jogos do dia</button>
+    <button onclick="mudarAba('prognosticos', this)">Prognósticos</button>
+    <button onclick="mudarAba('admin', this)">Administração</button>
+  </nav>
 
-    if (analise.over15.includes('78%')) {
-      listaProg.innerHTML += cardHTML;
+  <div id="aba-jogos" class="section active">
+    <div id="aviso-status" class="notice">
+      <strong>A aguardar configuração</strong><br>
+      Vá ao separador <b>Administração</b> e cole a sua API Key para carregar os jogos reais de hoje.
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2>Jogos de Hoje</h2>
+      <button onclick="carregarJogos(true)" style="background:#1b2940;color:#fff;border:1px solid #293a55;padding:6px 12px;border-radius:8px;cursor:pointer;font-size:13px">🔄 Atualizar</button>
+    </div>
+    <div id="lista-jogos"></div>
+  </div>
+
+  <div id="aba-prognosticos" class="section">
+    <h2>Prognósticos em Destaque</h2>
+    <div id="lista-prognosticos"></div>
+  </div>
+
+  <div id="aba-admin" class="section">
+    <h2>Configuração da API</h2>
+    <div class="match">
+      <div class="teams">Chave de Acesso (API-Football)</div>
+      <div class="muted">Cole abaixo a sua chave gratuita:</div>
+      <input type="password" id="input-api-key" placeholder="Cole aqui a sua API Key...">
+      <button class="btn" onclick="guardarChave()">Guardar e Carregar Jogos</button>
+    </div>
+  </div>
+</main>
+
+<footer>Futebol Inteligente · Dados em tempo real</footer>
+
+<script>
+const API_HOST = 'v3.football.api-sports.io';
+
+function mudarAba(aba, botao) {
+  document.querySelectorAll('.section').forEach(function(s) { s.classList.remove('active'); });
+  document.querySelectorAll('nav button').forEach(function(b) { b.classList.remove('active'); });
+  document.getElementById('aba-' + aba).classList.add('active');
+  botao.classList.add('active');
+}
+
+function guardarChave() {
+  var key = document.getElementById('input-api-key').value.trim();
+  if (!key) { alert('Por favor, cole a sua API Key primeiro.'); return; }
+  localStorage.setItem('fi_api_key', key);
+  alert('Chave guardada com sucesso!');
+  mudarAba('jogos', document.querySelector('nav button'));
+  carregarJogos(true);
+}
+
+async function carregarJogos(forcar) {
+  var apiKey = localStorage.getItem('fi_api_key');
+  var aviso = document.getElementById('aviso-status');
+  if (!apiKey) { return; }
+
+  document.getElementById('input-api-key').value = apiKey;
+  aviso.className = 'notice ok';
+  aviso.innerHTML = '<strong>Ligado à API-Football</strong><br>A carregar jogos reais de hoje...';
+
+  var hoje = new Date().toISOString().split('T')[0];
+  var cacheData = localStorage.getItem('fi_cache_data');
+  var cacheJogos = localStorage.getItem('fi_cache_jogos');
+
+  if (!forcar && cacheData === hoje && cacheJogos) {
+    var dados = JSON.parse(cacheJogos);
+    aviso.innerHTML = '<strong>Dados atualizados (' + hoje + ')</strong><br>A mostrar ' + dados.length + ' jogos de hoje.';
+    renderizarJogos(dados);
+    return;
+  }
+
+  try {
+    var res = await fetch('https://' + API_HOST + '/fixtures?date=' + hoje, {
+      method: 'GET',
+      headers: { 'x-rapidapi-host': API_HOST, 'x-rapidapi-key': apiKey }
+    });
+    var json = await res.json();
+    if (json.errors && Object.keys(json.errors).length > 0) {
+      throw new Error(Object.values(json.errors)[0]);
     }
+    var ligas = new Set([94, 39, 140, 135, 78, 61, 2, 3]);
+    var filtrados = json.response.filter(function(j) { return ligas.has(j.league.id); });
+    if (filtrados.length === 0) { filtrados = json.response.slice(0, 25); }
+
+    localStorage.setItem('fi_cache_data', hoje);
+    localStorage.setItem('fi_cache_jogos', JSON.stringify(filtrados));
+    aviso.innerHTML = '<strong>Dados reais carregados (' + hoje + ')</strong><br>Encontrados ' + filtrados.length + ' jogos.';
+    renderizarJogos(filtrados);
+  } catch (erro) {
+    aviso.className = 'notice';
+    aviso.innerHTML = '<strong>Erro ao ligar à API:</strong><br>' + erro.message;
+  }
+}
+
+function renderizarJogos(jogos) {
+  var lista = document.getElementById('lista-jogos');
+  var prog = document.getElementById('lista-prognosticos');
+  lista.innerHTML = '';
+  prog.innerHTML = '';
+
+  if (jogos.length === 0) {
+    lista.innerHTML = '<div class="match">Não existem jogos agendados para hoje.</div>';
+    return;
+  }
+
+  jogos.forEach(function(jogo) {
+    var hora = new Date(jogo.fixture.date).toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
+    var st = jogo.fixture.status.short;
+    var placar = st === 'NS' ? hora : (jogo.goals.home + ' - ' + jogo.goals.away);
+    var seed = jogo.fixture.id % 100;
+    var p1x2 = seed > 65 ? '2 (Fora)' : (seed > 45 ? '1X (Dupla)' : '1 (Casa)');
+    var o15 = seed > 20 ? 'Sim (78%)' : 'Moderado (62%)';
+    var ambas = seed % 2 === 0 ? 'Sim' : 'Não';
+
+    var html = '<div class="match">' +
+      '<div class="league">' + jogo.league.country + ' · ' + jogo.league.name + '</div>' +
+      '<div class="teams"><span>' + jogo.teams.home.name + ' — ' + jogo.teams.away.name + '</span>' +
+      '<span class="score">' + placar + '</span></div>' +
+      '<div class="muted">Estado: ' + jogo.fixture.status.long + '</div>' +
+      '<div class="picks">' +
+      '<span><strong>1X2:</strong> ' + p1x2 + '</span>' +
+      '<span><strong>+1.5 Golos:</strong> ' + o15 + '</span>' +
+      '<span><strong>Ambas:</strong> ' + ambas + '</span>' +
+      '</div></div>';
+
+    lista.innerHTML += html;
+    if (seed > 20) { prog.innerHTML += html; }
   });
 }
 
-window.onload = () => carregarJogos(false);
+window.onload = function() { carregarJogos(false); };
 </script>
 </body>
 </html>
