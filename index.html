@@ -9,7 +9,7 @@
 body{margin:0;font-family:Arial,sans-serif;background:#090d16;color:#f8fafc}
 header{padding:18px 16px;background:linear-gradient(135deg,#0f172a,#1e3a8a);display:flex;justify-content:space-between;align-items:center}
 h1{margin:0;font-size:19px}
-.share{background:#10b981;color:#fff;border:none;padding:8px 13px;border-radius:20px;font-size:12px;font-weight:bold}
+.share{background:#10b981;color:#fff;border:none;padding:8px 13px;border-radius:20px;font-size:12px;font-weight:bold;cursor:pointer}
 main{max-width:740px;margin:auto;padding:14px}
 .msg{background:#0f2922;color:#6ee7b7;padding:11px;border-radius:10px;font-size:13px;margin-bottom:12px}
 .msg.err{background:#272012;color:#fde68a}
@@ -40,7 +40,7 @@ var st = document.getElementById("st");
 var l = document.getElementById("lista");
 
 function partilhar() {
-  var u = "https://vercel.app";
+  var u = window.location.href;
   var t = "⚽ Prognósticos de hoje (Carlos): ";
   if (navigator.share) {
     navigator.share({ title: "Futebol Inteligente", text: t, url: u });
@@ -67,13 +67,13 @@ async function run() {
       l.innerHTML = "<div class='card'>Sem jogos agendados para hoje.</div>";
       return;
     }
-    var ex = new Array("1 - 0", "2 - 1", "2 - 0", "1 - 1", "0 - 1", "1 - 2");
+    var ex = ["1 - 0", "2 - 1", "2 - 0", "1 - 1", "0 - 1", "1 - 2"];
     for (var i = 0; i < j.length && i < 30; i++) {
       var x = j[i];
       var h = new Date(x.fixture.date).toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit" });
       var s = x.fixture.status.short;
       var vivo = (s === "1H" || s === "HT" || s === "2H");
-      var res = (s === "NS") ? h : (x.goals.home + " - " + x.goals.away);
+      var res = (s === "NS") ? h : ((x.goals.home ?? 0) + " - " + (x.goals.away ?? 0));
       var sd = x.fixture.id % 100;
       var t1 = sd > 65 ? "2 (Fora)" : (sd > 45 ? "1X" : "1 (Casa)");
       var o15 = sd > 20 ? "Sim (78%)" : "Moderado";
@@ -98,4 +98,4 @@ async function run() {
 run();
 </script>
 </body>
-</html
+</html>
