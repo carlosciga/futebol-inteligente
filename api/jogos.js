@@ -17,6 +17,7 @@ module.exports = async function handler(req, res) {
   try {
     const promessas = ligas.map(async (liga) => {
       const url = `https://espn.com{liga.code}/scoreboard?dates=${dateESPN}`;
+
       const r = await fetch(url);
       if (!r.ok) return [];
       const data = await r.json();
