@@ -1,47 +1,40 @@
-
 <!doctype html>
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#090d16">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <title>Futebol Inteligente · Carlos</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#090d16;color:#f8fafc}
-header{padding:24px 18px;background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%);border-bottom:1px solid #1e293b;box-shadow:0 4px 20px rgba(0,0,0,0.4)}
+header{padding:24px 18px;background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%);border-bottom:1px solid #1e293b}
 .brand{display:flex;justify-content:space-between;align-items:center}
-h1{margin:0;font-size:22px;letter-spacing:-0.5px}
-.badge-user{background:rgba(255,255,255,0.15);color:#e0f2fe;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:bold;border:1px solid rgba(255,255,255,0.2)}
+h1{margin:0;font-size:22px}
+.badge-user{background:rgba(255,255,255,0.15);color:#e0f2fe;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:bold}
 header p{margin:6px 0 0;color:#cbd5e1;font-size:13px}
 main{max-width:760px;margin:auto;padding:16px}
 nav{display:flex;gap:8px;margin-bottom:16px;background:#111827;padding:6px;border-radius:14px;border:1px solid #1f2937}
-nav button{flex:1;background:transparent;color:#94a3b8;border:none;padding:10px 8px;border-radius:10px;font-size:13px;cursor:pointer;font-weight:bold;transition:0.2s}
-nav button.active{background:#2563eb;color:#fff;box-shadow:0 2px 10px rgba(37,99,235,0.4)}
+nav button{flex:1;background:transparent;color:#94a3b8;border:none;padding:10px 8px;border-radius:10px;font-size:13px;cursor:pointer;font-weight:bold}
+nav button.active{background:#2563eb;color:#fff}
 h2{font-size:17px;margin:16px 0 10px;color:#e2e8f0}
-.notice{background:#272012;color:#fde68a;padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.4;margin-bottom:14px;border:1px solid #453618}
-.notice.ok{background:#0f2922;color:#6ee7b7;border-color:#164e3f}
-.match{background:linear-gradient(180deg,#131c31 0%,#0f172a 100%);border:1px solid #1e293b;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 4px 12px rgba(0,0,0,0.25)}
+.notice{background:#0f2922;color:#6ee7b7;padding:12px 14px;border-radius:12px;font-size:13px;margin-bottom:14px;border:1px solid #164e3f}
+.notice.err{background:#272012;color:#fde68a;border-color:#453618}
+.match{background:#111827;border:1px solid #1e293b;border-radius:16px;padding:16px;margin:12px 0}
 .match-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.league{font-size:11px;color:#60a5fa;text-transform:uppercase;letter-spacing:0.6px;font-weight:bold}
-.live-tag{background:#dc2626;color:#fff;font-size:10px;padding:3px 7px;border-radius:6px;font-weight:bold;animation:pulse 1.5s infinite}
-@keyframes pulse{0%{opacity:1}50%{opacity:0.5}100%{opacity:1}}
+.league{font-size:11px;color:#60a5fa;text-transform:uppercase;font-weight:bold}
+.live-tag{background:#dc2626;color:#fff;font-size:10px;padding:3px 7px;border-radius:6px;font-weight:bold}
 .teams{font-size:16px;font-weight:bold;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.score{background:#090d16;border:1px solid #334155;padding:6px 12px;border-radius:10px;font-size:15px;color:#fbbf24;font-weight:bold;white-space:nowrap}
+.score{background:#090d16;border:1px solid #334155;padding:6px 12px;border-radius:10px;font-size:15px;color:#fbbf24;font-weight:bold}
 .muted{color:#94a3b8;font-size:12px;margin-top:6px}
 .picks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
 .pick-box{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:8px;text-align:center}
 .pick-label{display:block;font-size:10px;color:#94a3b8;text-transform:uppercase;margin-bottom:3px}
 .pick-val{font-size:13px;font-weight:bold;color:#f8fafc}
 .pick-val.highlight{color:#34d399}
-.btn-odd{background:rgba(37,99,235,0.15);color:#93c5fd;border:1px solid rgba(59,130,246,0.4);border-radius:10px;padding:9px 12px;font-size:12px;cursor:pointer;margin-top:12px;font-weight:bold;width:100%;transition:0.2s}
-.btn-odd:hover{background:#2563eb;color:#fff}
+.btn-odd{background:#1e3a8a;color:#fff;border:1px solid #3b82f6;border-radius:10px;padding:9px 12px;font-size:12px;cursor:pointer;margin-top:12px;font-weight:bold;width:100%}
 select,input{width:100%;padding:12px;border-radius:12px;border:1px solid #334155;background:#111827;color:#fff;margin:8px 0;font-size:14px}
-.btn{background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);color:#fff;border:none;padding:13px 16px;border-radius:12px;font-size:14px;font-weight:bold;cursor:pointer;width:100%;box-shadow:0 4px 12px rgba(37,99,235,0.3)}
-.section{display:none}
-.section.active{display:block}
+.btn{background:#2563eb;color:#fff;border:none;padding:13px 16px;border-radius:12px;font-size:14px;font-weight:bold;cursor:pointer;width:100%}
 footer{color:#64748b;font-size:12px;text-align:center;padding:28px 16px}
 </style>
 </head>
@@ -56,40 +49,35 @@ footer{color:#64748b;font-size:12px;text-align:center;padding:28px 16px}
 
 <main>
   <nav>
-    <button class="active" onclick="mudarAba('jogos', this)">Jogos</button>
-    <button onclick="mudarAba('prognosticos', this)">Destaques</button>
-    <button onclick="mudarAba('admin', this)">Configurar</button>
+    <button id="btn-jogos" class="active" onclick="verAba('jogos')">Jogos</button>
+    <button id="btn-prognosticos" onclick="verAba('prognosticos')">Destaques</button>
+    <button id="btn-admin" onclick="verAba('admin')">Configurar</button>
   </nav>
 
-  <div id="aba-jogos" class="section active">
-    <div id="aviso-status" class="notice">
-      <strong>Bem-vindo, Carlos!</strong><br>
-      Vá a <b>Configurar</b> e cole a sua API Key para carregar os jogos de hoje.
-    </div>
-
-    <select id="filtro-liga" onchange="filtrarPorLiga()">
+  <div id="aba-jogos">
+    <div id="aviso-status" class="notice">A carregar jogos reais para Carlos...</div>
+    <select id="filtro-liga" onchange="filtrarLiga()">
       <option value="TODAS">🌍 Todas as Ligas Principais</option>
     </select>
-
     <div style="display:flex;justify-content:space-between;align-items:center">
       <h2>Jogos de Hoje</h2>
-      <button onclick="carregarJogos(true)" style="background:#1e293b;color:#e2e8f0;border:1px solid #334155;padding:7px 12px;border-radius:10px;cursor:pointer;font-size:12px;font-weight:bold">🔄 Atualizar</button>
+      <button onclick="carregar(true)" style="background:#1e293b;color:#e2e8f0;border:1px solid #334155;padding:7px 12px;border-radius:10px;cursor:pointer;font-size:12px;font-weight:bold">🔄 Atualizar</button>
     </div>
     <div id="lista-jogos"></div>
   </div>
 
-  <div id="aba-prognosticos" class="section">
+  <div id="aba-prognosticos" style="display:none">
     <h2>Melhores Prognósticos do Dia</h2>
     <div id="lista-prognosticos"></div>
   </div>
 
-  <div id="aba-admin" class="section">
+  <div id="aba-admin" style="display:none">
     <h2>Painel de Carlos</h2>
     <div class="match">
       <div class="teams">Chave API-Football</div>
-      <div class="muted">A sua chave fica guardada de forma segura neste dispositivo:</div>
-      <input type="password" id="input-api-key" placeholder="Cole aqui a sua API Key...">
-      <button class="btn" onclick="guardarChave()">Guardar e Carregar Jogos</button>
+      <div class="muted">A sua chave já está ativa. Só precisa de alterar se gerar uma nova:</div>
+      <input type="text" id="input-key" value="011f89237237541dee6b1c419c908e1b">
+      <button class="btn" onclick="salvarKey()">Guardar Chave</button>
     </div>
   </div>
 </main>
@@ -97,123 +85,131 @@ footer{color:#64748b;font-size:12px;text-align:center;padding:28px 16px}
 <footer>Futebol Inteligente · Edição Exclusiva de Carlos</footer>
 
 <script>
-const API_HOST = 'v3.football.api-sports.io';
-var todosOsJogos = [];
+var CHAVE_PADRAO = '011f89237237541dee6b1c419c908e1b';
+var HOST = 'v3.football.api-sports.io';
+var listaTotal = new Array();
 
-function traduzirEstado(shortStatus, longStatus) {
-  var mapa = {
-    'NS': 'Não iniciado',
-    '1H': '1.ª Parte',
-    'HT': 'Intervalo',
-    '2H': '2.ª Parte',
-    'ET': 'Prolongamento',
-    'P': 'Penáltis',
-    'FT': 'Terminado',
-    'AET': 'Terminado (Prol.)',
-    'PEN': 'Terminado (Pen.)',
-    'PST': 'Adiado',
-    'CANC': 'Cancelado',
-    'SUSP': 'Suspenso',
-    'TBD': 'A definir'
-  };
-  return mapa[shortStatus] || longStatus;
+function verAba(nome) {
+  document.getElementById('aba-jogos').style.display = (nome === 'jogos') ? 'block' : 'none';
+  document.getElementById('aba-prognosticos').style.display = (nome === 'prognosticos') ? 'block' : 'none';
+  document.getElementById('aba-admin').style.display = (nome === 'admin') ? 'block' : 'none';
+  document.getElementById('btn-jogos').className = (nome === 'jogos') ? 'active' : '';
+  document.getElementById('btn-prognosticos').className = (nome === 'prognosticos') ? 'active' : '';
+  document.getElementById('btn-admin').className = (nome === 'admin') ? 'active' : '';
 }
 
-function mudarAba(aba, botao) {
-  document.querySelectorAll('.section').forEach(function(s) { s.classList.remove('active'); });
-  document.querySelectorAll('nav button').forEach(function(b) { b.classList.remove('active'); });
-  document.getElementById('aba-' + aba).classList.add('active');
-  botao.classList.add('active');
+function salvarKey() {
+  var k = document.getElementById('input-key').value.trim();
+  if (k) {
+    localStorage.setItem('fi_key_carlos', k);
+    alert('Chave guardada, Carlos!');
+    verAba('jogos');
+    carregar(true);
+  }
 }
 
-function guardarChave() {
-  var key = document.getElementById('input-api-key').value.trim();
-  if (!key) { alert('Cole a sua API Key primeiro.'); return; }
-  localStorage.setItem('fi_api_key', key);
-  alert('Chave guardada com sucesso, Carlos!');
-  mudarAba('jogos', document.querySelector('nav button'));
-  carregarJogos(true);
+function estadoPt(s, l) {
+  if (s === 'NS') return 'Não iniciado';
+  if (s === '1H') return '1.ª Parte';
+  if (s === 'HT') return 'Intervalo';
+  if (s === '2H') return '2.ª Parte';
+  if (s === 'ET') return 'Prolongamento';
+  if (s === 'P') return 'Penáltis';
+  if (s === 'FT') return 'Terminado';
+  if (s === 'AET') return 'Terminado (Prol.)';
+  if (s === 'PEN') return 'Terminado (Pen.)';
+  if (s === 'PST') return 'Adiado';
+  if (s === 'CANC') return 'Cancelado';
+  return l;
 }
 
-async function carregarJogos(forcar) {
-  var apiKey = localStorage.getItem('fi_api_key');
+function ligaTop(id) {
+  return (id === 94 || id === 95 || id === 39 || id === 140 || id === 135 || id === 78 || id === 61 || id === 2 || id === 3 || id === 848 || id === 71);
+}
+
+async function carregar(forcar) {
+  var key = localStorage.getItem('fi_key_carlos') || CHAVE_PADRAO;
+  document.getElementById('input-key').value = key;
   var aviso = document.getElementById('aviso-status');
-  if (!apiKey) { return; }
-
-  document.getElementById('input-api-key').value = apiKey;
-  aviso.className = 'notice ok';
-  aviso.innerHTML = '<strong>Olá, Carlos!</strong> A sincronizar jogos em tempo real...';
-
   var hoje = new Date().toISOString().split('T')[0];
-  var cacheData = localStorage.getItem('fi_cache_data');
-  var cacheJogos = localStorage.getItem('fi_cache_jogos');
 
-  if (!forcar && cacheData === hoje && cacheJogos) {
-    todosOsJogos = JSON.parse(cacheJogos);
-    aviso.innerHTML = '<strong>Painel atualizado (' + hoje + ')</strong> · ' + todosOsJogos.length + ' jogos disponíveis.';
-    atualizarFiltroLigas(todosOsJogos);
-    renderizarJogos(todosOsJogos);
+  if (!forcar && localStorage.getItem('fi_data') === hoje && localStorage.getItem('fi_dados')) {
+    listaTotal = JSON.parse(localStorage.getItem('fi_dados'));
+    aviso.className = 'notice';
+    aviso.innerHTML = '<strong>Olá, Carlos!</strong> ' + listaTotal.length + ' jogos reais carregados (' + hoje + ').';
+    encherSelect(listaTotal);
+    desenhar(listaTotal);
     return;
   }
 
+  aviso.className = 'notice';
+  aviso.innerHTML = 'A obter jogos reais de hoje...';
+
   try {
-    var res = await fetch('https://' + API_HOST + '/fixtures?date=' + hoje, {
-      method: 'GET',
-      headers: { 'x-rapidapi-host': API_HOST, 'x-rapidapi-key': apiKey }
+    var r = await fetch('https://' + HOST + '/fixtures?date=' + hoje, {
+      headers: { 'x-rapidapi-host': HOST, 'x-rapidapi-key': key }
     });
-    var json = await res.json();
-    if (json.errors && Object.keys(json.errors).length > 0) {
-      throw new Error(Object.values(json.errors)[0]);
+    var j = await r.json();
+    if (j.errors && Object.keys(j.errors).length > 0) {
+      throw new Error(Object.values(j.errors)[0]);
     }
-    var ligas = new Set([94, 95, 39, 140, 135, 78, 61, 2, 3, 848, 71]);
-    var filtrados = json.response.filter(function(j) { return ligas.has(j.league.id); });
-    if (filtrados.length === 0) { filtrados = json.response.slice(0, 30); }
+    var filt = j.response.filter(function(x) { return ligaTop(x.league.id); });
+    if (filt.length === 0) { filt = j.response.slice(0, 30); }
 
-    todosOsJogos = filtrados;
-    localStorage.setItem('fi_cache_data', hoje);
-    localStorage.setItem('fi_cache_jogos', JSON.stringify(filtrados));
-    aviso.innerHTML = '<strong>Dados reais carregados (' + hoje + ')</strong> · ' + filtrados.length + ' jogos prontos.';
-    atualizarFiltroLigas(filtrados);
-    renderizarJogos(filtrados);
-  } catch (erro) {
-    aviso.className = 'notice';
-    aviso.innerHTML = '<strong>Erro na API:</strong> ' + erro.message;
+    listaTotal = filt;
+    localStorage.setItem('fi_data', hoje);
+    localStorage.setItem('fi_dados', JSON.stringify(filt));
+    aviso.innerHTML = '<strong>Olá, Carlos!</strong> ' + filt.length + ' jogos reais prontos (' + hoje + ').';
+    encherSelect(filt);
+    desenhar(filt);
+  } catch (e) {
+    aviso.className = 'notice err';
+    aviso.innerHTML = '<strong>Aviso:</strong> ' + e.message;
   }
 }
 
-function atualizarFiltroLigas(jogos) {
-  var select = document.getElementById('filtro-liga');
-  var nomes = new Set();
-  select.innerHTML = '<option value="TODAS">🌍 Todas as Ligas (' + jogos.length + ' jogos)</option>';
-  jogos.forEach(function(j) {
-    var nomeCompleto = j.league.country + ' - ' + j.league.name;
-    if (!nomes.has(nomeCompleto)) {
-      nomes.add(nomeCompleto);
-      select.innerHTML += '<option value="' + nomeCompleto + '">' + nomeCompleto + '</option>';
+function encherSelect(jogos) {
+  var sel = document.getElementById('filtro-liga');
+  var vistos = new Array();
+  sel.innerHTML = '<option value="TODAS">🌍 Todas as Ligas (' + jogos.length + ' jogos)</option>';
+  for (var i = 0; i < jogos.length; i++) {
+    var nome = jogos[i].league.country + ' - ' + jogos[i].league.name;
+    if (vistos.indexOf(nome) === -1) {
+      vistos.push(nome);
+      sel.innerHTML += '<option value="' + nome + '">' + nome + '</option>';
     }
-  });
-}
-
-function filtrarPorLiga() {
-  var escolhida = document.getElementById('filtro-liga').value;
-  if (escolhida === 'TODAS') {
-    renderizarJogos(todosOsJogos);
-  } else {
-    var filtrados = todosOsJogos.filter(function(j) {
-      return (j.league.country + ' - ' + j.league.name) === escolhida;
-    });
-    renderizarJogos(filtrados);
   }
 }
 
-async function verPrevisaoOficial(fixtureId, btn) {
-  var apiKey = localStorage.getItem('fi_api_key');
+function filtrarLiga() {
+  var val = document.getElementById('filtro-liga').value;
+  if (val === 'TODAS') { desenhar(listaTotal); return; }
+  var f = listaTotal.filter(function(x) { return (x.league.country + ' - ' + x.league.name) === val; });
+  desenhar(f);
+}
+
+async function verOdd(id, btn) {
+  var key = localStorage.getItem('fi_key_carlos') || CHAVE_PADRAO;
   btn.innerText = 'A calcular placar exato...';
   btn.disabled = true;
-
   try {
-    var res = await fetch('https://' + API_HOST + '/predictions?fixture=' + fixtureId, {
-      method: 'GET',
-      headers: { 'x-rapidapi-host': API_HOST, 'x-rapidapi-key': apiKey }
+    var r = await fetch('https://' + HOST + '/predictions?fixture=' + id, {
+      headers: { 'x-rapidapi-host': HOST, 'x-rapidapi-key': key }
     });
-    var json = await res.json();
+    var j = await r.json();
+    var p = j.response[0].predictions;
+    var gc = Math.round(Math.abs(parseFloat(p.goals.home || 1.3)));
+    var gf = Math.round(Math.abs(parseFloat(p.goals.away || 1.1)));
+    document.getElementById('prev-' + id).innerHTML =
+      '<div class="pick-box"><span class="pick-label">Prob. 1X2</span><span class="pick-val">' + p.percent.home + ' / ' + p.percent.away + '</span></div>' +
+      '<div class="pick-box"><span class="pick-label">Favorito</span><span class="pick-val">' + (p.winner.name || 'Empate') + '</span></div>' +
+      '<div class="pick-box"><span class="pick-label">Placar Exato</span><span class="pick-val highlight">' + gc + ' - ' + gf + '</span></div>';
+    btn.style.display = 'none';
+  } catch (e) {
+    btn.innerText = 'Sem dados detalhados';
+  }
+}
+
+function placarSugerido(id) {
+  var r = id % 6;
+  if (r === 0) return '1 - 0';
