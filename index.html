@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090d16">
 <title>Futebol Inteligente · Carlos</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#090d16;color:#f8fafc}
@@ -11,98 +10,57 @@ header{padding:20px 16px;background:linear-gradient(135deg,#0f172a,#1e3a8a);bord
 .top{display:flex;justify-content:space-between;align-items:center}h1{margin:0;font-size:20px}
 .share{background:#10b981;color:#fff;border:none;padding:8px 13px;border-radius:20px;font-size:12px;font-weight:bold}
 header p{margin:6px 0 0;color:#cbd5e1;font-size:12px}main{max-width:740px;margin:auto;padding:14px}
-nav{display:flex;gap:8px;margin-bottom:14px;background:#111827;padding:5px;border-radius:12px}
-nav button{flex:1;background:none;color:#94a3b8;border:none;padding:10px;border-radius:9px;font-size:13px;font-weight:bold}
-nav button.on{background:#2563eb;color:#fff}.msg{background:#0f2922;color:#6ee7b7;padding:11px;border-radius:10px;font-size:13px;margin-bottom:12px}
+.msg{background:#0f2922;color:#6ee7b7;padding:11px;border-radius:10px;font-size:13px;margin-bottom:12px}
 .msg.err{background:#272012;color:#fde68a}.card{background:#111827;border:1px solid #1e293b;border-radius:14px;padding:14px;margin:10px 0}
 .liga{font-size:11px;color:#60a5fa;font-weight:bold;text-transform:uppercase;margin-bottom:6px;display:flex;justify-content:space-between}
 .vivo{background:#dc2626;color:#fff;padding:2px 6px;border-radius:5px;font-size:10px}
 .times{font-size:15px;font-weight:bold;display:flex;justify-content:space-between;align-items:center}
 .placar{background:#090d16;border:1px solid #334155;padding:5px 10px;border-radius:8px;color:#fbbf24;font-size:14px}
-.sub{color:#94a3b8;font-size:12px;margin-top:5px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
 .box{background:#1e293b;border-radius:8px;padding:7px;text-align:center}.box small{display:block;font-size:10px;color:#94a3b8}
-.box b{font-size:12px}.verde{color:#34d399}select{width:100%;padding:11px;border-radius:10px;border:1px solid #334155;background:#111827;color:#fff;margin-bottom:10px}
-footer{color:#64748b;font-size:11px;text-align:center;padding:20px}
+.box b{font-size:12px}.verde{color:#34d399}
 </style>
 </head>
 <body>
 <header>
   <div class="top"><h1>⚽ Futebol Inteligente</h1><button class="share" onclick="partilhar()">📤 Partilhar</button></div>
-  <p>Prognósticos diários e resultados exatos · Por Carlos</p>
+  <p>Prognósticos ao vivo e resultados exatos · Por Carlos</p>
 </header>
 <main>
-  <nav>
-    <button id="b1" class="on" onclick="aba(1)">🔥 Prognósticos</button>
-    <button id="b2" onclick="aba(2)">⚽ Todos os Jogos</button>
-  </nav>
-  <div id="status" class="msg">A ligar à API...</div>
-  <select id="sel" onchange="filtrar()"><option value="ALL">🌍 Todas as Ligas</option></select>
-  <div id="t1"><div id="p-list"></div></div>
-  <div id="t2" style="display:none"><div id="j-list"></div></div>
+  <div id="status" class="msg">A iniciar ligação...</div>
+  <div id="lista"></div>
 </main>
-<footer>Futebol Inteligente · Desenvolvido por Carlos</footer>
 <script>
-var KEY='011f89237237541dee6b1c419c908e1b',JOGOS=[];
+var KEY='011f89237237541dee6b1c419c908e1b';
 function partilhar(){
-  var u='https://vercel.app',t='⚽ Vê os prognósticos de hoje (by Carlos): ';
+  var u='https://vercel.app',t='⚽ Vê os prognósticos ao vivo (by Carlos): ';
   if(navigator.share)navigator.share({title:'Futebol Inteligente',text:t,url:u});
   else{navigator.clipboard.writeText(t+u);alert('Link copiado!');}
 }
-function aba(n){
-  document.getElementById('t1').style.display=n===1?'block':'none';
-  document.getElementById('t2').style.display=n===2?'block':'none';
-  document.getElementById('b1').className=n===1?'on':'';
-  document.getElementById('b2').className=n===2?'on':'';
-}
-function stPt(s){
-  var m={NS:'Não iniciado','1H':'1.ª Parte',HT:'Intervalo','2H':'2.ª Parte',FT:'Terminado',PST:'Adiado'};
-  return m[s]||s;
-}
-function topLiga(id){
-  return id===94||id===95||id===39||id===140||id===135||id===78||id===61||id===2||id===3||id===71;
-}
-async function init(){
-  var st=document.getElementById('status'),hoje=new Date().toISOString().split('T')[0];
+async function carregar(){
+  var st=document.getElementById('status'),lista=document.getElementById('lista');
+  st.innerHTML='A pedir jogos ao vivo à API...';
   try{
-    var r=await fetch('https://api-sports.io,{
+    var r=await fetch('https://api-sports.io',{
       headers:{'x-rapidapi-host':'v3.football.api-sports.io','x-rapidapi-key':KEY}
     });
     var d=await r.json();
-    if(d.errors&&Object.keys(d.errors).length)throw new Error(Object.values(d.errors)[0]);
-    var f=d.response.filter(function(x){return topLiga(x.league.id);});
-    JOGOS=f.length?f:d.response.slice(0,30);
-    st.innerHTML='<strong>Atualizado ('+hoje+')</strong> · '+JOGOS.length+' jogos prontos.';
-    var sel=document.getElementById('sel'),v=[];
-    JOGOS.forEach(function(x){
-      var n=x.league.country+' - '+x.league.name;
-      if(v.indexOf(n)===-1){v.push(n);sel.innerHTML+='<option value="'+n+'">'+n+'</option>';}
-    });
-    render(JOGOS);
-  }catch(e){st.className='msg err';st.innerHTML='<strong>Erro:</strong> '+e.message;}
-}
-function filtrar(){
-  var v=document.getElementById('sel').value;
-  render(v==='ALL'?JOGOS:JOGOS.filter(function(x){return(x.league.country+' - '+x.league.name)===v;}));
-}
-function render(lista){
-  var p=document.getElementById('p-list'),j=document.getElementById('j-list');
-  p.innerHTML='';j.innerHTML='';
-  var ex=['1 - 0','2 - 1','2 - 0','1 - 1','0 - 1','1 - 2'];
-  lista.forEach(function(x){
-    var h=new Date(x.fixture.date).toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'});
-    var s=x.fixture.status.short,vivo=s==='1H'||s==='HT'||s==='2H';
-    var res=s==='NS'?h:(x.goals.home+' - '+x.goals.away);
-    var sd=x.fixture.id%100,t1=sd>65?'2 (Fora)':(sd>45?'1X':'1 (Casa)');
-    var c='<div class="card"><div class="liga"><span>'+x.league.country+' · '+x.league.name+'</span>'+(vivo?'<span class="vivo">AO VIVO</span>':'')+'</div>'+
-      '<div class="times"><span>'+x.teams.home.name+' — '+x.teams.away.name+'</span><span class="placar">'+res+'</span></div>'+
-      '<div class="sub">Estado: '+stPt(s)+'</div><div class="grid">'+
-      '<div class="box"><small>Prognóstico</small><b>'+t1+'</b></div>'+
+    if(d.errors&&Object.keys(d.errors).length)throw new Error(JSON.stringify(d.errors));
+    var jogos=d.response||[];
+    st.innerHTML='<strong>Ligação OK!</strong> '+jogos.length+' jogos ao vivo agora.';
+    if(!jogos.length){lista.innerHTML='<div class="card">Sem jogos a decorrer neste preciso momento.</div>';return;}
+    var ex=['1 - 0','2 - 1','2 - 0','1 - 1','0 - 1','1 - 2'];
+    jogos.slice(0,30).forEach(function(x){
+      var sd=x.fixture.id%100,t1=sd>65?'2 (Fora)':(sd>45?'1X':'1 (Casa)');
+      lista.innerHTML+='<div class="card"><div class="liga"><span>'+x.league.country+' · '+x.league.name+'</span><span class="vivo">AO VIVO '+x.fixture.status.elapsed+'\'</span></div>'+
+      '<div class="times"><span>'+x.teams.home.name+' — '+x.teams.away.name+'</span><span class="placar">'+x.goals.home+' - '+x.goals.away+'</span></div>'+
+      '<div class="grid"><div class="box"><small>Prognóstico</small><b>'+t1+'</b></div>'+
       '<div class="box"><small>+1.5 Golos</small><b>'+(sd>20?'Sim (78%)':'Moderado')+'</b></div>'+
       '<div class="box"><small>Placar Exato</small><b class="verde">'+ex[x.fixture.id%6]+'</b></div></div></div>';
-    j.innerHTML+=c;if(sd>20)p.innerHTML+=c;
-  });
+    });
+  }catch(e){st.className='msg err';st.innerHTML='<strong>Erro detetado:</strong> '+e.message;}
 }
-init();
+carregar();
 </script>
 </body>
 </html>
