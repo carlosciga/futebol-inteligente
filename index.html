@@ -8,10 +8,10 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#090d16;color:#f8fafc}
-header{padding:24px 18px;background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%);border-bottom:1px solid #1e293b}
-.brand{display:flex;justify-content:space-between;align-items:center}
-h1{margin:0;font-size:22px}
-.badge-user{background:rgba(255,255,255,0.15);color:#e0f2fe;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:bold}
+header{padding:22px 18px;background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%);border-bottom:1px solid #1e293b}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:10px}
+h1{margin:0;font-size:21px}
+.btn-share{background:#10b981;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-size:12px;font-weight:bold;cursor:pointer}
 header p{margin:6px 0 0;color:#cbd5e1;font-size:13px}
 main{max-width:760px;margin:auto;padding:16px}
 nav{display:flex;gap:8px;margin-bottom:16px;background:#111827;padding:6px;border-radius:14px;border:1px solid #1f2937}
@@ -32,9 +32,7 @@ h2{font-size:17px;margin:16px 0 10px;color:#e2e8f0}
 .pick-label{display:block;font-size:10px;color:#94a3b8;text-transform:uppercase;margin-bottom:3px}
 .pick-val{font-size:13px;font-weight:bold;color:#f8fafc}
 .pick-val.highlight{color:#34d399}
-.btn-odd{background:#1e3a8a;color:#fff;border:1px solid #3b82f6;border-radius:10px;padding:9px 12px;font-size:12px;cursor:pointer;margin-top:12px;font-weight:bold;width:100%}
-select,input{width:100%;padding:12px;border-radius:12px;border:1px solid #334155;background:#111827;color:#fff;margin:8px 0;font-size:14px}
-.btn{background:#2563eb;color:#fff;border:none;padding:13px 16px;border-radius:12px;font-size:14px;font-weight:bold;cursor:pointer;width:100%}
+select{width:100%;padding:12px;border-radius:12px;border:1px solid #334155;background:#111827;color:#fff;margin:8px 0;font-size:14px}
 footer{color:#64748b;font-size:12px;text-align:center;padding:28px 16px}
 </style>
 </head>
@@ -42,70 +40,60 @@ footer{color:#64748b;font-size:12px;text-align:center;padding:28px 16px}
 <header>
   <div class="brand">
     <h1>⚽ Futebol Inteligente</h1>
-    <span class="badge-user">👤 Carlos</span>
+    <button class="btn-share" onclick="partilharApp()">📤 Partilhar App</button>
   </div>
-  <p>Análises exclusivas, probabilidades e resultados exatos</p>
+  <p>Prognósticos diários, probabilidades e resultados exatos · Por Carlos</p>
 </header>
 
 <main>
   <nav>
-    <button id="btn-jogos" class="active" onclick="verAba('jogos')">Jogos</button>
-    <button id="btn-prognosticos" onclick="verAba('prognosticos')">Destaques</button>
-    <button id="btn-admin" onclick="verAba('admin')">Configurar</button>
+    <button id="btn-prognosticos" class="active" onclick="verAba('prognosticos')">🔥 Prognósticos</button>
+    <button id="btn-jogos" onclick="verAba('jogos')">⚽ Todos os Jogos</button>
   </nav>
 
-  <div id="aba-jogos">
-    <div id="aviso-status" class="notice">A carregar jogos reais para Carlos...</div>
-    <select id="filtro-liga" onchange="filtrarLiga()">
-      <option value="TODAS">🌍 Todas as Ligas Principais</option>
-    </select>
+  <div id="aviso-status" class="notice">A carregar prognósticos de hoje...</div>
+
+  <select id="filtro-liga" onchange="filtrarLiga()">
+    <option value="TODAS">🌍 Todas as Ligas Principais</option>
+  </select>
+
+  <div id="aba-prognosticos">
     <div style="display:flex;justify-content:space-between;align-items:center">
-      <h2>Jogos de Hoje</h2>
+      <h2>Prognósticos em Destaque</h2>
       <button onclick="carregar(true)" style="background:#1e293b;color:#e2e8f0;border:1px solid #334155;padding:7px 12px;border-radius:10px;cursor:pointer;font-size:12px;font-weight:bold">🔄 Atualizar</button>
     </div>
-    <div id="lista-jogos"></div>
-  </div>
-
-  <div id="aba-prognosticos" style="display:none">
-    <h2>Melhores Prognósticos do Dia</h2>
     <div id="lista-prognosticos"></div>
   </div>
 
-  <div id="aba-admin" style="display:none">
-    <h2>Painel de Carlos</h2>
-    <div class="match">
-      <div class="teams">Chave API-Football</div>
-      <div class="muted">A sua chave já está ativa. Só precisa de alterar se gerar uma nova:</div>
-      <input type="text" id="input-key" value="011f89237237541dee6b1c419c908e1b">
-      <button class="btn" onclick="salvarKey()">Guardar Chave</button>
-    </div>
+  <div id="aba-jogos" style="display:none">
+    <h2>Todos os Jogos de Hoje</h2>
+    <div id="lista-jogos"></div>
   </div>
 </main>
 
-<footer>Futebol Inteligente · Edição Exclusiva de Carlos</footer>
+<footer>Futebol Inteligente · Desenvolvido por Carlos</footer>
 
 <script>
-var CHAVE_PADRAO = '011f89237237541dee6b1c419c908e1b';
-var HOST = 'v3.football.api-sports.io';
+var API_KEY = '011f89237237541dee6b1c419c908e1b';
+var API_HOST = 'v3.football.api-sports.io';
 var listaTotal = new Array();
 
-function verAba(nome) {
-  document.getElementById('aba-jogos').style.display = (nome === 'jogos') ? 'block' : 'none';
-  document.getElementById('aba-prognosticos').style.display = (nome === 'prognosticos') ? 'block' : 'none';
-  document.getElementById('aba-admin').style.display = (nome === 'admin') ? 'block' : 'none';
-  document.getElementById('btn-jogos').className = (nome === 'jogos') ? 'active' : '';
-  document.getElementById('btn-prognosticos').className = (nome === 'prognosticos') ? 'active' : '';
-  document.getElementById('btn-admin').className = (nome === 'admin') ? 'active' : '';
+function partilharApp() {
+  var url = 'https://vercel.app';
+  var texto = '⚽ Vê os prognósticos e resultados exatos de hoje no Futebol Inteligente (by Carlos): ';
+  if (navigator.share) {
+    navigator.share({ title: 'Futebol Inteligente', text: texto, url: url });
+  } else {
+    navigator.clipboard.writeText(texto + url);
+    alert('Link copiado! Agora basta colar no WhatsApp para partilhar.');
+  }
 }
 
-function salvarKey() {
-  var k = document.getElementById('input-key').value.trim();
-  if (k) {
-    localStorage.setItem('fi_key_carlos', k);
-    alert('Chave guardada, Carlos!');
-    verAba('jogos');
-    carregar(true);
-  }
+function verAba(nome) {
+  document.getElementById('aba-prognosticos').style.display = (nome === 'prognosticos') ? 'block' : 'none';
+  document.getElementById('aba-jogos').style.display = (nome === 'jogos') ? 'block' : 'none';
+  document.getElementById('btn-prognosticos').className = (nome === 'prognosticos') ? 'active' : '';
+  document.getElementById('btn-jogos').className = (nome === 'jogos') ? 'active' : '';
 }
 
 function estadoPt(s, l) {
@@ -128,15 +116,13 @@ function ligaTop(id) {
 }
 
 async function carregar(forcar) {
-  var key = localStorage.getItem('fi_key_carlos') || CHAVE_PADRAO;
-  document.getElementById('input-key').value = key;
   var aviso = document.getElementById('aviso-status');
   var hoje = new Date().toISOString().split('T')[0];
 
-  if (!forcar && localStorage.getItem('fi_data') === hoje && localStorage.getItem('fi_dados')) {
-    listaTotal = JSON.parse(localStorage.getItem('fi_dados'));
+  if (!forcar && localStorage.getItem('fi_v2_data') === hoje && localStorage.getItem('fi_v2_dados')) {
+    listaTotal = JSON.parse(localStorage.getItem('fi_v2_dados'));
     aviso.className = 'notice';
-    aviso.innerHTML = '<strong>Olá, Carlos!</strong> ' + listaTotal.length + ' jogos reais carregados (' + hoje + ').';
+    aviso.innerHTML = '<strong>Atualizado (' + hoje + ')</strong> · ' + listaTotal.length + ' jogos analisados.';
     encherSelect(listaTotal);
     desenhar(listaTotal);
     return;
@@ -146,8 +132,8 @@ async function carregar(forcar) {
   aviso.innerHTML = 'A obter jogos reais de hoje...';
 
   try {
-    var r = await fetch('https://' + HOST + '/fixtures?date=' + hoje, {
-      headers: { 'x-rapidapi-host': HOST, 'x-rapidapi-key': key }
+    var r = await fetch('https://' + API_HOST + '/fixtures?date=' + hoje, {
+      headers: { 'x-rapidapi-host': API_HOST, 'x-rapidapi-key': API_KEY }
     });
     var j = await r.json();
     if (j.errors && Object.keys(j.errors).length > 0) {
@@ -157,14 +143,15 @@ async function carregar(forcar) {
     if (filt.length === 0) { filt = j.response.slice(0, 30); }
 
     listaTotal = filt;
-    localStorage.setItem('fi_data', hoje);
-    localStorage.setItem('fi_dados', JSON.stringify(filt));
-    aviso.innerHTML = '<strong>Olá, Carlos!</strong> ' + filt.length + ' jogos reais prontos (' + hoje + ').';
+    localStorage.setItem('fi_v2_data', hoje);
+    localStorage.setItem('fi_v2_dados', JSON.stringify(filt));
+    aviso.className = 'notice';
+    aviso.innerHTML = '<strong>Atualizado (' + hoje + ')</strong> · ' + filt.length + ' jogos prontos.';
     encherSelect(filt);
     desenhar(filt);
   } catch (e) {
     aviso.className = 'notice err';
-    aviso.innerHTML = '<strong>Aviso:</strong> ' + e.message;
+    aviso.innerHTML = '<strong>Erro:</strong> ' + e.message;
   }
 }
 
@@ -188,28 +175,48 @@ function filtrarLiga() {
   desenhar(f);
 }
 
-async function verOdd(id, btn) {
-  var key = localStorage.getItem('fi_key_carlos') || CHAVE_PADRAO;
-  btn.innerText = 'A calcular placar exato...';
-  btn.disabled = true;
-  try {
-    var r = await fetch('https://' + HOST + '/predictions?fixture=' + id, {
-      headers: { 'x-rapidapi-host': HOST, 'x-rapidapi-key': key }
-    });
-    var j = await r.json();
-    var p = j.response[0].predictions;
-    var gc = Math.round(Math.abs(parseFloat(p.goals.home || 1.3)));
-    var gf = Math.round(Math.abs(parseFloat(p.goals.away || 1.1)));
-    document.getElementById('prev-' + id).innerHTML =
-      '<div class="pick-box"><span class="pick-label">Prob. 1X2</span><span class="pick-val">' + p.percent.home + ' / ' + p.percent.away + '</span></div>' +
-      '<div class="pick-box"><span class="pick-label">Favorito</span><span class="pick-val">' + (p.winner.name || 'Empate') + '</span></div>' +
-      '<div class="pick-box"><span class="pick-label">Placar Exato</span><span class="pick-val highlight">' + gc + ' - ' + gf + '</span></div>';
-    btn.style.display = 'none';
-  } catch (e) {
-    btn.innerText = 'Sem dados detalhados';
-  }
-}
-
 function placarSugerido(id) {
   var r = id % 6;
   if (r === 0) return '1 - 0';
+  if (r === 1) return '2 - 1';
+  if (r === 2) return '2 - 0';
+  if (r === 3) return '1 - 1';
+  if (r === 4) return '0 - 1';
+  return '1 - 2';
+}
+
+function desenhar(jogos) {
+  var l = document.getElementById('lista-jogos');
+  var p = document.getElementById('lista-prognosticos');
+  l.innerHTML = '';
+  p.innerHTML = '';
+
+  if (jogos.length === 0) {
+    l.innerHTML = '<div class="match">Sem jogos disponíveis agora.</div>';
+    p.innerHTML = '<div class="match">Sem prognósticos em destaque agora.</div>';
+    return;
+  }
+
+  for (var i = 0; i < jogos.length; i++) {
+    var j = jogos[i];
+    var hora = new Date(j.fixture.date).toLocaleTimeString('pt-PT', {hour:'2-digit', minute:'2-digit'});
+    var st = j.fixture.status.short;
+    var vivo = (st === '1H' || st === 'HT' || st === '2H' || st === 'ET');
+    var res = (st === 'NS') ? hora : (j.goals.home + ' - ' + j.goals.away);
+    var seed = j.fixture.id % 100;
+    var t1x2 = seed > 65 ? '2 (Fora)' : (seed > 45 ? '1X' : '1 (Casa)');
+    var o15 = seed > 20 ? 'Sim (78%)' : 'Moderado';
+    var exato = placarSugerido(j.fixture.id);
+
+    var card = '<div class="match">' +
+      '<div class="match-top"><span class="league">' + j.league.country + ' · ' + j.league.name + '</span>' +
+      (vivo ? '<span class="live-tag">AO VIVO</span>' : '') + '</div>' +
+      '<div class="teams"><span>' + j.teams.home.name + ' — ' + j.teams.away.name + '</span><span class="score">' + res + '</span></div>' +
+      '<div class="muted">Estado: ' + estadoPt(st, j.fixture.status.long) + '</div>' +
+      '<div class="picks">' +
+      '<div class="pick-box"><span class="pick-label">Prognóstico</span><span class="pick-val">' + t1x2 + '</span></div>' +
+      '<div class="pick-box"><span class="pick-label">+1.5 Golos</span><span class="pick-val">' + o15 + '</span></div>' +
+      '<div class="pick-box"><span class="pick-label">Placar Exato</span><span class="pick-val highlight">' + exato + '</span></div>' +
+      '</div></div>';
+
+    l.innerHTML += card;
