@@ -13,7 +13,7 @@ module.exports = async function handler(req, res) {
   };
 
   try {
-    const url = `https://football-data.org{dateParam}&dateTo=${dateParam}`;
+    const url = "https://football-data.org" + dateParam + "&dateTo=" + dateParam;
 
     const r = await fetch(url, {
       headers: {
