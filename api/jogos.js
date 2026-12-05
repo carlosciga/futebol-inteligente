@@ -5,11 +5,11 @@ module.exports = async function handler(req, res) {
     PPL: { pais: "Portugal", nome: "Primeira Liga" },
     PL: { pais: "Inglaterra", nome: "Premier League" },
     PD: { pais: "Espanha", nome: "La Liga" },
-    SA: { pais: "Itália", nome: "Serie A" },
+    SA: { pais: "Italia", nome: "Serie A" },
     BL1: { pais: "Alemanha", nome: "Bundesliga" },
-    FL1: { pais: "França", nome: "Ligue 1" },
+    FL1: { pais: "Franca", nome: "Ligue 1" },
     CL: { pais: "Europa", nome: "Champions League" },
-    BSA: { pais: "Brasil", nome: "Brasileirão" }
+    BSA: { pais: "Brasil", nome: "Brasileirao" }
   };
 
   try {
@@ -23,7 +23,7 @@ module.exports = async function handler(req, res) {
 
     if (!r.ok) {
       const erroTexto = await r.text();
-      return res.status(200).json({ errors: { api: `Erro ${r.status}: ${erroTexto}` } });
+      return res.status(200).json({ errors: { api: "Erro " + r.status + ": " + erroTexto } });
     }
 
     const data = await r.json();
