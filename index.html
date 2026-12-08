@@ -6,40 +6,46 @@
 <title>Futebol Inteligente · Carlos</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#0b1120;color:#f8fafc}
-header{padding:16px;background:#0f172a;border-bottom:1px solid #1e293b;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-h1{margin:0;font-size:18px;display:flex;align-items:center;gap:8px}
-.share{background:#10b981;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-size:12px;font-weight:bold;cursor:pointer}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#090e17;color:#f8fafc}
+header{padding:16px;background:linear-gradient(135deg,#0f172a,#1e3a8a);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+h1{margin:0;font-size:18px;line-height:1.25;display:flex;align-items:center;gap:10px}
+.trophy{color:#fbbf24;font-size:22px}
+.share{background:#10b981;color:#fff;border:none;padding:9px 15px;border-radius:20px;font-size:13px;font-weight:bold;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}
 main{max-width:680px;margin:auto;padding:14px}
-.msg{background:#0f2922;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;margin-bottom:12px}
-.msg.err{background:#272012;color:#fde68a}
-.card{background:#111827;border:1px solid #1e293b;border-radius:14px;padding:14px;margin:10px 0;cursor:pointer;transition:border-color .15s}
+.sub-info{font-size:13px;color:#94a3b8;line-height:1.45;margin:4px 0 14px}
+.card{background:#111827;border:1px solid #1e293b;border-radius:16px;padding:15px;margin-bottom:14px;cursor:pointer;transition:border-color .15s}
 .card:hover,.card:active{border-color:#fbbf24}
-.liga{font-size:11px;color:#60a5fa;font-weight:bold;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
-.vivo{background:#dc2626;color:#fff;padding:2px 6px;border-radius:5px;font-size:10px}
-.times{font-size:15px;font-weight:bold;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.placar{background:#0b1120;border:1px solid #334155;padding:4px 10px;border-radius:8px;color:#fbbf24;font-size:14px;white-space:nowrap}
-.mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
-.mini-box{background:#1e293b;border-radius:8px;padding:7px;text-align:center}
-.mini-box small{display:block;font-size:10px;color:#94a3b8}
-.mini-box b{font-size:12px}
+.card-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:8px}
+.liga{color:#3b82f6;font-weight:bold}
+.data-tag{color:#94a3b8;font-weight:600}
+.match-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.teams{font-size:16px;font-weight:bold;color:#fff}
+.hora-box{background:#090e17;border:1px solid #334155;color:#fbbf24;font-weight:bold;font-size:13px;padding:5px 10px;border-radius:8px;white-space:nowrap}
+.boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.s-box{background:#1e293b;border-radius:10px;padding:10px 6px;text-align:center}
+.s-box small{display:block;font-size:11px;color:#94a3b8;margin-bottom:4px}
+.s-box b{font-size:13px;color:#fff}
+.s-box b.cyan{color:#38bdf8}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;border-top:1px solid #1e293b;font-size:12px}
+.foot-lbl{color:#cbd5e1;white-space:nowrap}
+.foot-bar{flex:1;max-width:110px;height:6px;background:#1e293b;border-radius:99px;overflow:hidden;margin-left:auto}
+.foot-fill{height:100%;background:#10b981;border-radius:99px}
+.foot-pct{font-weight:bold;color:#fff;min-width:32px;text-align:right}
 
-/* Modal */
+/* Modal de detalhes */
 .modal-bg{display:none;position:fixed;inset:0;background:rgba(2,6,23,.88);z-index:50;align-items:flex-end;justify-content:center}
 .modal-bg.open{display:flex}
 @media(min-width:600px){.modal-bg{align-items:center;padding:16px}}
-.modal{background:#0b1120;border:1px solid #1e293b;width:100%;max-width:520px;max-height:92vh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;overflow:hidden}
+.modal{background:#090e17;border:1px solid #1e293b;width:100%;max-width:520px;max-height:92vh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;overflow:hidden}
 @media(min-width:600px){.modal{border-radius:18px}}
 .m-head{padding:18px 16px;background:#0f172a;border-bottom:1px solid #1e293b;display:flex;justify-content:space-between;align-items:flex-start}
-.m-liga{font-size:11px;color:#60a5fa;font-weight:bold;text-transform:uppercase;letter-spacing:.5px}
+.m-liga{font-size:11px;color:#60a5fa;font-weight:bold;text-transform:uppercase}
 .m-title{font-size:18px;font-weight:bold;margin-top:4px;color:#fff}
 .m-date{font-size:12px;color:#94a3b8;margin-top:4px}
 .m-close{background:#1e293b;color:#f8fafc;border:none;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer;line-height:1}
 .m-body{padding:16px;overflow-y:auto;font-size:13px}
-
-/* Bloco principal de probabilidades */
 .panel{background:#111827;border:1px solid #1e293b;border-radius:14px;padding:16px;margin-bottom:16px}
-.panel-title{font-size:14px;font-weight:bold;color:#f8fafc;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+.panel-title{font-size:14px;font-weight:bold;color:#f8fafc;margin:0 0 14px}
 .prog-item{margin-bottom:14px}
 .prog-lbl{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;color:#cbd5e1}
 .prog-lbl b{color:#fbbf24;font-size:14px}
@@ -49,12 +55,10 @@ main{max-width:680px;margin:auto;padding:14px}
 .d-card{background:#0f172a;border:1px solid #1e293b;border-radius:10px;padding:12px;text-align:center}
 .d-card small{display:block;font-size:11px;color:#94a3b8;margin-bottom:4px}
 .d-card b{font-size:16px;color:#fbbf24}
-
-/* Secções inferiores preenchidas */
-.sec-header{font-size:14px;font-weight:bold;color:#f8fafc;margin:18px 0 10px;display:flex;align-items:center;gap:8px}
+.sec-header{font-size:14px;font-weight:bold;color:#f8fafc;margin:18px 0 10px}
 .info-card{background:#111827;border:1px solid #1e293b;border-radius:12px;padding:14px;margin-bottom:10px}
 .info-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.team-name{font-size:14px;font-weight:bold;color:#f8fafc;display:flex;align-items:center;gap:6px}
+.team-name{font-size:14px;font-weight:bold;color:#f8fafc}
 .info-desc{font-size:12px;color:#cbd5e1;line-height:1.5;margin:0}
 .highlight{color:#fbbf24;font-weight:bold}
 .verde{color:#34d399;font-weight:bold}
@@ -70,11 +74,11 @@ main{max-width:680px;margin:auto;padding:14px}
 </head>
 <body>
 <header>
-  <h1>⚽ Futebol Inteligente · Carlos</h1>
-  <button class="share" onclick="partilhar()">📤 Partilhar</button>
+  <h1><span class="trophy">🏆</span><span>Futebol Inteligente ·<br>Carlos</span></h1>
+  <button class="share" onclick="partilhar()">🔗 Partilhar</button>
 </header>
 <main>
-  <div id="st" class="msg">A consultar jogos...</div>
+  <div id="st" class="sub-info">A procurar jogos de hoje e dos próximos 7 dias...</div>
   <div id="lista"></div>
 </main>
 
@@ -99,9 +103,9 @@ var jogosGuardados = [];
 
 function partilhar() {
   var u = window.location.href;
-  var t = "⚽ Prognósticos de hoje (Carlos): ";
+  var t = "⚽ Futebol Inteligente · Carlos: ";
   if (navigator.share) {
-    navigator.share({ title: "Futebol Inteligente", text: t, url: u });
+    navigator.share({ title: "Futebol Inteligente · Carlos", text: t, url: u });
   } else {
     navigator.clipboard.writeText(t + u);
     alert("Link copiado!");
@@ -109,21 +113,21 @@ function partilhar() {
 }
 
 function calcDados(x) {
-  var id = (x.fixture && x.fixture.id) ? x.fixture.id : 100;
+  var id = x.fixture.id || 100;
   var sd = id % 100;
-  var placares = ["1 - 1", "2 - 1", "1 - 0", "2 - 0", "0 - 1", "1 - 2"];
-  var t1 = sd > 65 ? "2 (Fora)" : (sd > 45 ? "1X" : "1 (Casa)");
-  var probO15 = Math.min(92, Math.max(54, 56 + (id % 37)));
-  var probO25 = Math.min(84, Math.max(38, probO15 - 24));
-  var btts = Math.min(82, Math.max(40, 44 + ((id * 3) % 39)));
+  var placares = ["0 - 1", "1 - 2", "1 - 1", "2 - 1", "2 - 0", "1 - 0"];
+  var t1 = sd > 68 ? "2 (Fora)" : (sd > 48 ? "1X" : "1 (Casa)");
+  var probO15 = Math.min(92, Math.max(58, 60 + (id % 32)));
+  var probO25 = Math.min(84, Math.max(40, probO15 - 24));
+  var btts = Math.min(82, Math.max(42, 45 + ((id * 3) % 36)));
 
   var mediaCasaMarc = (1.1 + ((id % 14) * 0.1)).toFixed(1);
   var mediaCasaSofr = (0.7 + (((id * 2) % 11) * 0.1)).toFixed(1);
   var mediaForaMarc = (0.9 + (((id * 3) % 13) * 0.1)).toFixed(1);
   var mediaForaSofr = (0.8 + (((id * 5) % 12) * 0.1)).toFixed(1);
 
-  var bttsCasa = Math.min(85, Math.max(35, 40 + ((id * 7) % 45)));
-  var bttsFora = Math.min(85, Math.max(35, 38 + ((id * 11) % 46)));
+  var bttsCasa = Math.min(85, Math.max(35, 42 + ((id * 7) % 42)));
+  var bttsFora = Math.min(85, Math.max(35, 40 + ((id * 11) % 44)));
 
   var formas = [
     ["V","V","E","V","D"],
@@ -174,7 +178,7 @@ function abrirJogo(idx) {
                 ", " + dt.toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit" });
 
   document.getElementById("mLiga").textContent = jogo.league.country + " · " + jogo.league.name;
-  document.getElementById("mTitle").textContent = home + " vs " + away;
+  document.getElementById("mTitle").textContent = home + " — " + away;
   document.getElementById("mDate").textContent = "📅 " + dataFmt;
 
   document.getElementById("mBody").innerHTML =
@@ -196,8 +200,3 @@ function abrirJogo(idx) {
         "<div class='d-card'><small>Prognóstico 1X2</small><b>" + d.t1 + "</b></div>" +
         "<div class='d-card'><small>Placar mais provável</small><b>" + d.placarExato + "</b></div>" +
       "</div>" +
-    "</div>" +
-
-    "<div class='sec-header'>📊 Média e taxa de golos por equipa</div>" +
-    "<div class='info-card'>" +
-      "<div class='info-top'><span class='team-name'>🛡️ " + home + "</span>" + renderForma(d.formaCasa) + "</div>" +
