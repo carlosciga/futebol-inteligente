@@ -24,7 +24,7 @@ main{max-width:680px;margin:auto;padding:14px}
 .mini-box small{display:block;font-size:10px;color:#94a3b8}
 .mini-box b{font-size:12px}
 
-/* Modal estilo primeiro print */
+/* Modal */
 .modal-bg{display:none;position:fixed;inset:0;background:rgba(2,6,23,.88);z-index:50;align-items:flex-end;justify-content:center}
 .modal-bg.open{display:flex}
 @media(min-width:600px){.modal-bg{align-items:center;padding:16px}}
@@ -74,7 +74,7 @@ main{max-width:680px;margin:auto;padding:14px}
   <button class="share" onclick="partilhar()">📤 Partilhar</button>
 </header>
 <main>
-  <div id="st" class="msg">A carregar jogos...</div>
+  <div id="st" class="msg">A consultar jogos...</div>
   <div id="lista"></div>
 </main>
 
@@ -109,7 +109,7 @@ function partilhar() {
 }
 
 function calcDados(x) {
-  var id = x.fixture.id || 100;
+  var id = (x.fixture && x.fixture.id) ? x.fixture.id : 100;
   var sd = id % 100;
   var placares = ["1 - 1", "2 - 1", "1 - 0", "2 - 0", "0 - 1", "1 - 2"];
   var t1 = sd > 65 ? "2 (Fora)" : (sd > 45 ? "1X" : "1 (Casa)");
